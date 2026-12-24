@@ -1,0 +1,1523 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111333">
+
+<title>نردبان دانش | برگزاری آسان آزمون برای معلمان</title>
+<meta name="description" content="با نردبان دانش آزمون اختصاصی خودت را بساز، تصحیح خودکار انجام بده، نتایج دانش‌آموزان را دریافت کن و از برگزاری آزمون درآمد کسب کن.">
+<link rel="icon" href="9exam1/assets/logo.webp">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --primary: #5738dc;
+    --primary-dark: #4124bd;
+    --navy: #111333;
+    --text: #292b42;
+    --muted: #77798d;
+    --bg: #f8f8fd;
+    --white: #ffffff;
+    --border: #ededf5;
+    --green: #159b72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* Navigation */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    background: linear-gradient(135deg,#7257f5,#4327bf);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 5px 15px #5738dc35;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--navy);
+}
+
+.brand-name small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 13px;
+    color: #62647a;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 23px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--primary);
+    box-shadow: 0 7px 20px #5738dc35;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #5738dc45;
+}
+
+.btn-outline {
+    border: 1px solid #ddd8f9;
+    color: var(--primary);
+    background: white;
+}
+
+.btn-outline:hover {
+    background: #f6f3ff;
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%,#eeeaff 0,transparent 30%),
+        radial-gradient(circle at 5% 90%,#f0efff 0,transparent 30%),
+        #fff;
+    padding: 95px 0 85px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #efebff;
+    color: var(--primary);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.eyebrow span {
+    width: 7px;
+    height: 7px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: clamp(32px,4.2vw,52px);
+    line-height: 1.65;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+    position: relative;
+}
+
+.hero-desc {
+    font-size: 15px;
+    line-height: 2.4;
+    color: var(--muted);
+    max-width: 530px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #85869a;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* Dashboard illustration */
+
+.visual {
+    position: relative;
+    padding: 25px;
+    background: linear-gradient(145deg,#eeeaff,#f8f7ff);
+    border-radius: 30px;
+    min-height: 390px;
+}
+
+.dashboard {
+    background: white;
+    border-radius: 19px;
+    padding: 22px;
+    box-shadow: 0 20px 60px #29205e12;
+    position: relative;
+    z-index: 2;
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dash-top strong {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.dash-tag {
+    background: #e8f8f1;
+    color: #159b72;
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 7px;
+}
+
+.dash-welcome {
+    margin: 20px 0;
+}
+
+.dash-welcome small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.dash-welcome h3 {
+    font-size: 19px;
+    color: var(--navy);
+    margin-top: 4px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+}
+
+.stat {
+    background: #f8f7ff;
+    border-radius: 12px;
+    padding: 13px 8px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+.stat small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.dash-result {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px;
+}
+
+.result-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.result-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 11px;
+}
+
+.avatar {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #eeeaff;
+    color: var(--primary);
+    font-size: 11px;
+}
+
+.student {
+    flex: 1;
+    font-size: 11px;
+}
+
+.score {
+    color: var(--green);
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.float-card {
+    position: absolute;
+    z-index: 3;
+    background: white;
+    box-shadow: 0 12px 30px #29205e18;
+    padding: 13px 17px;
+    border-radius: 13px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.float-one {
+    bottom: 12px;
+    right: -15px;
+    color: var(--green);
+}
+
+.float-two {
+    top: 35px;
+    left: -15px;
+    color: var(--primary);
+}
+
+/* Trust strip */
+
+.trust {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 25px 0;
+    background: #fff;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    text-align: center;
+    gap: 20px;
+}
+
+.trust-item strong {
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.trust-item p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Sections */
+
+section.content-section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(24px,3vw,34px);
+    line-height: 1.8;
+    font-weight: 900;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 2.2;
+}
+
+/* Benefits */
+
+.benefits {
+    background: var(--bg);
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.benefit {
+    background: white;
+    border: 1px solid #eeeef6;
+    border-radius: 17px;
+    padding: 25px 23px;
+    transition: .25s;
+}
+
+.benefit:hover {
+    transform: translateY(-5px);
+    border-color: #d7ceff;
+    box-shadow: 0 15px 35px #3930780b;
+}
+
+.benefit-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #f0edff;
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.benefit h3 {
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.benefit p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+/* Special features */
+
+.special {
+    background: white;
+}
+
+.special-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.special-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.special-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #f0edff;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.special-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.special-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+/* How it works */
+
+.steps {
+    background: #f8f7ff;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.step {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    font-size: 19px;
+    font-weight: 900;
+    box-shadow: 0 8px 20px #5738dc30;
+}
+
+.step h3 {
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2.1;
+}
+
+/* Income */
+
+.income {
+    background: var(--navy);
+    color: white;
+    padding: 75px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.income-grid {
+    display: grid;
+    grid-template-columns: 1fr .8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.income h2 {
+    font-size: 31px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.income h2 span {
+    color: #a99aff;
+}
+
+.income p {
+    color: #c0c1d4;
+    font-size: 13px;
+    line-height: 2.5;
+    margin-bottom: 25px;
+}
+
+.income-box {
+    background: #20234b;
+    border: 1px solid #3c3e69;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.income-box small {
+    color: #b6b4d7;
+    font-size: 12px;
+}
+
+.income-box h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.income-box p {
+    font-size: 11px;
+    margin: 0;
+}
+
+/* FAQ */
+
+.faq {
+    background: white;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+details {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 12px;
+    padding: 17px 20px;
+    background: white;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: '+';
+    color: var(--primary);
+    font-size: 20px;
+}
+
+details[open] summary::after {
+    content: '−';
+}
+
+details p {
+    padding-top: 13px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2.3;
+}
+
+/* CTA */
+
+.cta {
+    padding: 75px 0;
+    background: linear-gradient(135deg,#f1efff,#faf9ff);
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 29px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.cta p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* Footer */
+
+footer {
+    background: #111333;
+    color: white;
+    padding: 45px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer-about p {
+    color: #b4b5c8;
+    font-size: 12px;
+    line-height: 2.4;
+    max-width: 380px;
+    margin-top: 15px;
+}
+
+footer h4 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    color: #b4b5c8;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #30324e;
+    padding-top: 18px;
+    color: #999bb4;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media(max-width:900px) {
+    .hero-grid {
+        gap: 30px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .container {
+        width: 91%;
+    }
+
+    .navbar {
+        height: 68px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .navbar > .btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 55px 0 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-desc {
+        font-size: 13px;
+    }
+
+    .visual {
+        margin: 0 8px;
+        min-height: 340px;
+        padding: 16px;
+    }
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    .float-one {
+        right: -5px;
+    }
+
+    .float-two {
+        left: -5px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    section.content-section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .benefit {
+        padding: 21px;
+    }
+
+    .special-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .special-card {
+        padding: 20px;
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 5px;
+    }
+
+    .step {
+        padding: 20px 8px;
+    }
+
+    .income {
+        padding: 60px 0;
+    }
+
+    .income-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .income h2 {
+        font-size: 26px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .cta h2 {
+        font-size: 24px;
+    }
+}
+
+@media(max-width:360px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container navbar">
+
+        <a href="#" class="brand">
+            <div class="logo">ن</div>
+            <div class="brand-name">
+                نردبان دانش
+                <small>آسان‌تر از همیشه</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#benefits">مزایا</a>
+            <a href="#how">نحوه همکاری</a>
+            <a href="#income">درآمدزایی</a>
+            <a href="#faq">سؤالات متداول</a>
+        </nav>
+
+        <a href="https://nardebanedanesh.ir/support"
+           class="btn btn-primary">
+            شروع همکاری
+        </a>
+
+    </div>
+</header>
+
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow">
+                <span></span>
+                امکان ساخت صفحه ی اختصاصی شما اضافه شد.
+            </div>
+
+            <h1>
+                شما آموزش دهید؛
+                <br>
+                ما <span>ارزیابی</span> را آسان می‌کنیم.
+            </h1>
+
+            <p class="hero-desc">
+                دیگر نیازی به طراحی پیچیده آزمون، تصحیح دستی برگه‌ها
+                و جمع‌آوری جداگانه نمرات نیست.
+                با نردبان دانش، آزمون اختصاصی خودت را برگزار کن،
+                نتایج را یکجا تحویل بگیر و از تخصصت درآمد کسب کن.
+            </p>
+
+            <div class="hero-actions">
+                <a href="https://nardebanedanesh.ir/support"
+                   class="btn btn-primary" target="blank">
+                    ساخت اولین آزمون من
+                </a>
+
+                <a href="#benefits" class="btn btn-outline">
+                    آشنایی با امکانات
+                </a>
+            </div>
+
+            <div class="hero-note">
+                ✓ ساده، سریع و بدون نیاز به دانش فنی
+            </div>
+        </div>
+
+
+        <!-- Dashboard illustration -->
+        <div class="visual">
+
+            <div class="float-card float-two">
+                ✨ تصحیح خودکار آزمون
+            </div>
+
+            <div class="dashboard">
+
+                <div class="dash-top">
+                    <strong>پنل مدیریت آزمون</strong>
+                    <span class="dash-tag">نمونه نمایشی</span>
+                </div>
+
+                <div class="dash-welcome">
+                    <small>گزارش عملکرد آزمون</small>
+                    <h3>سلام، استاد عزیز 👋</h3>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <strong>۲۸</strong>
+                        <small>شرکت‌کننده</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong>۱۸</strong>
+                        <small>پاسخ‌داده</small>
+                    </div>
+
+                    <div class="stat">
+                        <strong>۲۰</strong>
+                        <small>سؤال</small>
+                    </div>
+                </div>
+
+                <div class="dash-result">
+                    <div class="result-head">
+                        <span>نتایج دانش‌آموزان</span>
+                        <span style="color:#5738dc">مشاهده همه</span>
+                    </div>
+
+                    <div class="result-row">
+                        <div class="avatar">م</div>
+                        <div class="student">دانش‌آموز اول</div>
+                        <div class="score">۱۸ از ۲۰</div>
+                    </div>
+
+                    <div class="result-row">
+                        <div class="avatar">ع</div>
+                        <div class="student">دانش‌آموز دوم</div>
+                        <div class="score">۱۶ از ۲۰</div>
+                    </div>
+
+                    <div class="result-row">
+                        <div class="avatar">س</div>
+                        <div class="student">دانش‌آموز سوم</div>
+                        <div class="score">۱۹ از ۲۰</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="float-card float-one">
+                ✓ نمرات به صورت خودکار ذخیره می‌شوند
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Trust -->
+<div class="trust">
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            <strong>⚡ بدون تصحیح دستی</strong>
+            <p>صرفه‌جویی در زمان و انرژی معلم</p>
+        </div>
+
+        <div class="trust-item">
+            <strong>📱 دسترسی از همه دستگاه‌ها</strong>
+            <p>موبایل، تبلت، لپ‌تاپ و کامپیوتر</p>
+        </div>
+
+        <div class="trust-item">
+            <strong>📊 مدیریت یکپارچه نتایج</strong>
+            <p>دریافت گزارش کامل دانش‌آموزان</p>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Benefits -->
+<section class="content-section benefits" id="benefits">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">چرا نردبان دانش؟</div>
+
+            <h2>
+                تمام امکانات مورد نیاز یک معلم
+                برای برگزاری آزمون
+            </h2>
+
+            <p>
+                ما فرایند برگزاری آزمون را از طراحی سؤال تا دریافت
+                نتیجه ساده کرده‌ایم.
+            </p>
+        </div>
+
+
+        <div class="benefit-grid">
+
+            <div class="benefit">
+                <div class="benefit-icon">✍️</div>
+                <h3>تصحیح خودکار آزمون</h3>
+                <p>
+                    دیگر نیازی نیست تک‌تک برگه‌های آزمون را تصحیح کنید.
+                    سیستم پاسخ‌ها را بررسی می‌کند و نمره هر دانش‌آموز را ذخیره می‌کند.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🕒</div>
+                <h3>آزادی در زمان برگزاری</h3>
+                <p>
+                    آزمون را طوری تنظیم کنید که دانش‌آموزان
+                    هر زمان که فرصت داشتند در آن شرکت کنند.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🏆</div>
+                <h3>برگزاری آزمون با نام خودتان</h3>
+                <p>
+                    آزمون با نام و هویت آموزشی شما منتشر می‌شود
+                    تا اعتبار و حرفه‌ای بودن فعالیت آموزشی‌تان بیشتر دیده شود.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📷</div>
+                <h3>فقط عکس آزمون را بفرستید!</h3>
+                <p>
+                    تصویر سؤالات آزمون را ارسال کنید و لینک آزمون
+                    آماده را تحویل بگیرید. بدون دردسر تایپ مجدد سؤالات.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">💡</div>
+                <h3>طراحی سؤال توسط ما</h3>
+                <p>
+                    اگر فرصت طراحی سؤال ندارید، فقط پایه تحصیلی
+                    و مبحث موردنظر را مشخص کنید تا برایتان سؤال طراحی کنیم.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📱</div>
+                <h3>سازگار با همه دستگاه‌ها</h3>
+                <p>
+                    دانش‌آموزان می‌توانند با موبایل، تبلت،
+                    لپ‌تاپ یا کامپیوتر در آزمون شرکت کنند.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">💰</div>
+                <h3>فرصت درآمدزایی برای استاد</h3>
+                <p>
+                    امکان برگزاری آزمون‌های غیر رایگان و کسب درآمد
+                    از دانش و تخصص آموزشی خودتان.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📊</div>
+                <h3>دریافت یکجای نتایج</h3>
+                <p>
+                    فهرست ارزیابی دانش‌آموزان را یکجا دریافت کنید
+                    و بدون محاسبات دستی عملکرد کلاس را بررسی کنید.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">⚙️</div>
+                <h3>شخصی‌سازی آزمون</h3>
+                <p>
+                    آزمون را مطابق نیاز خود تنظیم کنید؛
+                    از زمان پاسخ‌گویی تا شیوه نمایش نتایج و سایر امکانات.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🚀</div>
+                <h3>ارسال آسان لینک آزمون</h3>
+                <p>
+                    نیازی به ارسال فایل‌های حجیم در شاد و پیام‌رسان‌ها نیست.
+                    فقط لینک آزمون را برای دانش‌آموزان بفرستید.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">🎁</div>
+                <h3>امکان معافیت از پرداخت</h3>
+                <p>
+                    می‌توانید یک دانش‌آموز خاص را از پرداخت هزینه آزمون
+                    مستثنا کنید تا به صورت رایگان در آزمون شرکت کند.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <div class="benefit-icon">📁</div>
+                <h3>آرشیو آزمون‌ها</h3>
+                <p>
+                    آزمون‌های قبلی و نتایج آن‌ها را نگهداری کنید
+                    و در زمان دلخواه دوباره به اطلاعاتشان دسترسی داشته باشید.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Special Features -->
+<section class="content-section special">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">یک قدم جلوتر</div>
+            <h2>تعرفه ما ارزان و منطقی است 🎉💳</h2>
+            <p>
+                نردبان دانش قرار است همراه آموزشی شما باشد؛
+                از مدیریت آزمون تا ارتباط بهتر با دانش‌آموزان.
+            </p>
+        </div>
+
+        <div class="special-grid">
+
+            <div class="special-card">
+                <div class="special-icon">🎯</div>
+                <div>
+                    <h3>تمرکز بر ذخیره وقت شما</h3>
+                    <p>
+                        میتوانید وقت ارزشمندتان را به جای تصحیح برگه‌ها
+                        صرف آموزش و رفع اشکال دانش‌آموزان کنید.
+                    </p>
+                </div>
+            </div>
+
+            <div class="special-card">
+                <div class="special-icon">🔗</div>
+                <div>
+                    <h3>یک لینک برای همه چیز</h3>
+                    <p>
+                        لینک آزمون را در گروه کلاس یا پیام‌رسان
+                        ارسال کنید. دانش‌آموزان مستقیماً وارد آزمون می‌شوند.
+                    </p>
+                </div>
+            </div>
+
+            <div class="special-card">
+                <div class="special-icon">📈</div>
+                <div>
+                    <h3>ارزیابی دقیق‌تر</h3>
+                    <p>
+                        با دسترسی به نمرات و نتایج ثبت‌شده،
+                        وضعیت یادگیری دانش‌آموزان را بهتر بررسی کنید.
+                    </p>
+                </div>
+            </div>
+
+            <div class="special-card">
+                <div class="special-icon">👨‍🏫</div>
+                <div>
+                    <h3>هویت مستقل آموزشی</h3>
+                    <p>
+                        آزمون‌های اختصاصی خودتان را با نام خودتان
+                        برگزار کنید و فعالیت حرفه‌ای‌تان را توسعه دهید.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- How it works -->
+<section class="content-section steps" id="how">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">شروع همکاری</div>
+            <h2>به همین سادگی آزمون برگزار کنید</h2>
+            <p>
+                برای شروع، نیازی به مهارت برنامه‌نویسی یا
+                آشنایی با ابزارهای پیچیده ندارید.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step">
+                <div class="step-number">۱</div>
+                <h3>سفارش آزمون</h3>
+                <p>
+                    تصاویر آزمون خود را ارسال کنید
+                    یا پایه و مبحث را مشخص کنید.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">۲</div>
+                <h3>آماده‌سازی آزمون</h3>
+                <p>
+                    آزمون شما آماده می‌شود و تنظیمات
+                    موردنظرتان روی آن اعمال خواهد شد.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">۳</div>
+                <h3>دریافت لینک</h3>
+                <p>
+                    لینک اختصاصی آزمون را دریافت کنید
+                    و برای دانش‌آموزان بفرستید.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">۴</div>
+                <h3>دریافت نتایج</h3>
+                <p>
+                    پاسخ‌ها به صورت خودکار تصحیح می‌شوند
+                    و گزارش نتایج را دریافت می‌کنید.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Income -->
+<section class="income" id="income">
+
+    <div class="container income-grid">
+
+        <div>
+
+            <h2>
+                دانش و تخصصتان را
+                <span>به درآمد تبدیل کنید.</span>
+            </h2>
+
+            <p>
+                آزمون‌های اختصاصی خودتان را برگزار کنید،
+                برای شرکت در آزمون هزینه تعیین کنید
+                و از فعالیت آموزشی خود فرصت درآمدزایی بسازید.
+                مدیریت فرایند آزمون را به نردبان دانش بسپارید.
+            </p>
+
+            <a href="https://nardebanedanesh.ir/support"
+               class="btn btn-primary">
+                درخواست همکاری
+            </a>
+        </div>
+
+        <div class="income-box">
+            <small>یک فرصت تازه برای معلمان و استادان</small>
+            <h3>آموزش + ارزیابی + درآمد</h3>
+            <p>
+                تخصص شما ارزشمند است.
+                نردبان دانش کمک می‌کند آن را در قالب
+                آزمون‌های آنلاین ارائه کنید.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="content-section faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">پرسش‌های متداول</div>
+            <h2>سؤالاتی که ممکن است داشته باشید</h2>
+            <p>
+                پاسخ برخی از سؤالات رایج درباره همکاری با نردبان دانش.
+            </p>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>آیا برای ساخت آزمون باید برنامه‌نویسی بلد باشم؟</summary>
+                <p>
+                    خیر. کافی است تصاویر آزمون را برای ما ارسال کنید
+                    یا پایه تحصیلی و مبحث موردنظرتان را مشخص کنید.
+                </p>
+            </details>
+
+            <details>
+                <summary>آیا آزمون‌ها به صورت خودکار تصحیح می‌شوند؟</summary>
+                <p>
+                    بله، آزمون‌های تستی به صورت خودکار تصحیح می‌شوند
+                    و نمره دانش‌آموزان ذخیره خواهد شد.
+                </p>
+            </details>
+
+            <details>
+                <summary>آیا دانش‌آموزان باید برنامه خاصی نصب کنند؟</summary>
+                <p>
+                    خیر. شرکت در آزمون از طریق مرورگر و با استفاده از
+                    لینک اختصاصی آزمون امکان‌پذیر است.
+                </p>
+            </details>
+
+            <details>
+                <summary>آیا امکان برگزاری آزمون رایگان وجود دارد؟</summary>
+                <p>
+                    بله. شیوه پرداخت آزمون و شرایط شرکت رایگان
+                    می‌تواند مطابق تنظیمات و توافق معلم مشخص شود.
+                </p>
+            </details>
+
+            <details>
+                <summary>آیا می‌توانم یک دانش‌آموز را از پرداخت معاف کنم؟</summary>
+                <p>
+                    بله. امکان در نظر گرفتن استثنا برای دانش‌آموز
+                    مشخص وجود دارد.
+                </p>
+            </details>
+
+            <details>
+                <summary>آیا می‌توانم زمان شرکت در آزمون را آزاد بگذارم؟</summary>
+                <p>
+                    بله. می‌توانید متناسب با نیازتان بازه شرکت در آزمون
+                    و محدودیت‌های زمانی آن را تنظیم کنید.
+                </p>
+            </details>
+
+            <details>
+                <summary>چگونه با نردبان دانش همکاری کنم؟</summary>
+                <p>
+                    از طریق آیدی پشتیبانی با ما ارتباط بگیرید
+                    تا مراحل ساخت آزمون و شرایط همکاری را برایتان توضیح دهیم.
+                </p>
+            </details>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta" id="contact">
+
+    <div class="container">
+
+        <h2>آماده‌اید اولین آزمون خودتان را برگزار کنید؟</h2>
+
+        <p>
+            همین امروز شروع کنید و تجربه متفاوتی از ارزیابی دانش‌آموزان داشته باشید.
+        </p>
+
+        <a href="https://nardebanedanesh.ir/support"
+           class="btn btn-primary">
+            ارتبط با پشتیبانی و شروع همکاری  ←
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+
+                <a href="#" class="brand">
+                    <div class="logo">ن</div>
+                    <div class="brand-name" style="color:white">
+                        نردبان دانش
+                        <small style="color:#b4b5c8">
+                            بستری برای ارزیابی آسان‌تر
+                        </small>
+                    </div>
+                </a>
+
+                <p>
+                    نردبان دانش بستری برای ساده‌سازی فرایند
+                    طراحی، برگزاری و ارزیابی آزمون‌های آنلاین است.
+                    ما تلاش می‌کنیم معلمان زمان بیشتری برای آموزش داشته باشند.
+                </p>
+
+            </div>
+
+            <div>
+                <h4>دسترسی سریع</h4>
+                <div class="footer-links">
+                    <a href="#benefits">امکانات و مزایا</a>
+                    <a href="#how">نحوه همکاری</a>
+                    <a href="#income">درآمدزایی</a>
+                    <a href="#faq">سؤالات متداول</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>ارتباط با ما</h4>
+                <div class="footer-links">
+                    <a href="https://t.me/nardebane1danesh">
+                        پشتیبانی تلگرام
+                    </a>
+                    <a href="rubika.ir/nardebane1danesh">
+                        پشتیبانی روبیکا
+                    </a>
+                    <a href="shad.ir/nardebane1danesh">
+                        پشتیبانی شاد
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            تمامی حقوق برای نردبان دانش محفوظ است.
+            © ۱۴۰۵
+        </div>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
