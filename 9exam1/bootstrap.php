@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+ini_set('session.save_path', '/home/nardeba1/exam_sessions');
+ini_set('session.gc_maxlifetime', '10800');
+ini_set('session.gc_probability', '1');
+ini_set('session.gc_divisor', '100');
 session_start();
 
 $configFile = __DIR__ . '/config.php';
